@@ -1,0 +1,10 @@
+node_modules/
+.playwright/fansly-profile/
+.playwright/fansly-mcp.generated.json
+docs/mcp-output/
+docs/maestro/
+docs/fansly-headless-*.json
+docs/fansly-headless-*.png
+pic/*.tmp.png
+.superpowers/
+releases/

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spicy Scripts</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <img id="app-icon" class="app-icon" src="pic/1.jpg" alt="">
+        <div class="brand">
+          <h1>Spicy Scripts</h1>
+          <p>Ваши скрипты под рукой</p>
+        </div>
+        <div class="top-actions">
+          <button id="theme-toggle" class="tool-button" type="button" aria-label="Светлая тема">
+            <span class="tool-icon"></span>
+            <span class="tool-label">Светлая тема</span>
+          </button>
+          <span class="help-wrap">
+            <button id="version-help" class="tool-button" type="button" aria-label="Помощь">
+              <span class="tool-icon">?</span>
+              <span>Помощь</span>
+            </button>
+            <span class="version-tooltip" role="tooltip">
+              <span>ЛКМ сразу отправляет.</span>
+              <span>Shift+ЛКМ копирует.</span>
+              <span>ПКМ: Smart Paste и отправка.</span>
+              <span>Shift+ПКМ: Smart Paste без отправки.</span>
+              <span>ПКМ по полю Fansly: Smart Paste в обычном меню.</span>
+            </span>
+          </span>
+          <button id="import-button" class="tool-button" type="button">
+            <span class="tool-icon">⇩</span>
+            <span>Импорт</span>
+          </button>
+          <button id="export-button" class="tool-button" type="button">
+            <span class="tool-icon">⇧</span>
+            <span>Экспорт</span>
+          </button>
+          <input id="import-file" class="sr-only" type="file" accept="application/json">
+        </div>
+      </header>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div id="timer-controls" class="timer-controls">
+        <span class="timer-segment timer-main">
+          <span class="timer-clock">◷</span>
+          <span class="timer-main-copy">
+            <span class="timer-title">Таймер</span>
+            <span id="timer-countdown" class="timer-countdown" hidden></span>
+          </span>
+        </span>
+        <label class="timer-segment" for="timer-minutes">
+          <span>мин</span>
+          <input id="timer-minutes" type="number" min="0" max="1440" step="1" value="30">
+        </label>
+        <label class="timer-segment" for="timer-seconds">
+          <span>сек</span>
+          <input id="timer-seconds" type="number" min="0" max="59" step="1" value="0">
+        </label>
+        <fieldset class="timer-segment timer-mode-toggle" aria-label="Режим таймера">
+          <legend class="sr-only">Режим таймера</legend>
+          <label>
+            <input type="radio" name="timer-send-mode" value="paste-send" checked>
+            <span>Normal</span>
+          </label>
+          <label>
+            <input type="radio" name="timer-send-mode" value="smart-paste-send">
+            <span>Smart</span>
+          </label>
+        </fieldset>
+      </div>
+
+      <nav class="popup-tabs" aria-label="Разделы">
+        <button id="scripts-tab" class="popup-tab" type="button" data-view-tab="scripts" aria-selected="true">Скрипты</button>
+        <button id="management-tab" class="popup-tab" type="button" data-view-tab="management" aria-selected="false">Управление</button>
+        <button id="timer-tab" class="popup-tab" type="button" data-view-tab="timer" aria-selected="false">Таймер</button>
+        <button id="settings-tab" class="popup-tab" type="button" data-view-tab="settings" aria-selected="false">Настройки</button>
+      </nav>
+
+      <form id="folder-form" class="inline-form" data-view-panel="management">
+        <label class="folder-icon" for="folder-name" aria-label="Папка">
+          <img src="pic/papka.png" alt="">
+        </label>
+        <input id="folder-name" name="folderName" type="text" placeholder="Новая папка" autocomplete="off">
+        <button type="submit">＋ Добавить</button>
+      </form>
+
+      <nav class="folders" data-view-panel="scripts management" aria-label="Folders">
+        <div id="folder-list" class="folder-list"></div>
+      </nav>
+
+      <section class="content" data-view-panel="scripts" aria-label="Scripts">
+        <h2 id="selected-folder-title">No folder selected</h2>
+        <div id="snippet-list" class="snippet-list quick-snippet-list"></div>
+      </section>
+
+      <section id="management-view" class="management-view" data-view-panel="management" aria-label="Manage scripts" hidden>
+        <form id="snippet-form" class="snippet-form">
+          <strong>Новый скрипт</strong>
+          <div class="snippet-field">
+            <label for="snippet-title">Короткая метка</label>
+            <input id="snippet-title" name="snippetTitle" type="text" placeholder="Например: Приветствие">
+          </div>
+
+          <div class="snippet-field snippet-field-content">
+            <label for="snippet-content">Текст для копирования</label>
+            <textarea id="snippet-content" name="snippetContent" rows="2" placeholder="Введите текст..."></textarea>
+          </div>
+
+          <div class="snippet-form-actions">
+            <button id="snippet-submit" type="submit">▣ Сохранить скрипт</button>
+            <button id="snippet-cancel-edit" class="secondary" type="button" hidden>Cancel</button>
+          </div>
+        </form>
+
+        <div class="management-list-head">
+          <h2>Редактирование скриптов</h2>
+        </div>
+        <div id="management-snippet-list" class="management-snippet-list"></div>
+      </section>
+
+      <section id="timer-view" class="timer-view" data-view-panel="timer" aria-label="Timers" hidden>
+        <form id="manual-timer-form" class="manual-timer-form">
+          <strong>Сообщение по таймеру</strong>
+          <label for="manual-timer-message">Текст сообщения</label>
+          <textarea id="manual-timer-message" rows="3" placeholder="Введите сообщение для текущего чата..."></textarea>
+          <fieldset class="timer-queue-options">
+            <button id="timer-queue-enabled" class="timer-queue-toggle" type="button" aria-pressed="false">После отправки</button>
+            <select id="timer-queue-after" aria-label="После какого сообщения отправить"></select>
+            <div class="timer-queue-delay" aria-label="Задержка после отправки">
+              <label>
+                <input type="radio" name="timer-queue-delay" value="0" checked>
+                <span>Сразу</span>
+              </label>
+              <label>
+                <input type="radio" name="timer-queue-delay" value="10">
+                <span>10 сек</span>
+              </label>
+              <label>
+                <input type="radio" name="timer-queue-delay" value="30">
+                <span>30 сек</span>
+              </label>
+              <label>
+                <input type="radio" name="timer-queue-delay" value="60">
+                <span>1 мин</span>
+              </label>
+            </div>
+            <div class="timer-queue-custom">
+              <label for="timer-queue-minutes">
+                <span>мин</span>
+                <input id="timer-queue-minutes" type="number" min="0" max="1440" step="1" value="0">
+              </label>
+              <label for="timer-queue-seconds">
+                <span>сек</span>
+                <input id="timer-queue-seconds" type="number" min="0" max="59" step="1" value="0">
+              </label>
+            </div>
+            <p>Сообщение уйдет после выбранного сообщения в очереди.</p>
+          </fieldset>
+          <button type="submit">Поставить таймер</button>
+        </form>
+
+        <div class="timer-list-head">
+          <h2>Активные таймеры</h2>
+          <span id="timer-list-count"></span>
+        </div>
+        <div id="timer-list" class="timer-job-list"></div>
+      </section>
+
+      <section id="settings-view" class="settings-view" data-view-panel="settings" aria-label="Settings" hidden>
+        <div class="settings-card">
+          <div class="settings-card-head">
+            <strong>Smart Paste</strong>
+            <span id="smart-paste-speed-value" class="settings-value">50%</span>
+          </div>
+          <label class="speed-slider-wrap" for="smart-paste-speed">
+            <span>Медленнее</span>
+            <input id="smart-paste-speed" class="speed-slider" type="range" min="0" max="100" step="5" value="50">
+            <span>Быстрее</span>
+          </label>
+        </div>
+
+        <div class="settings-card">
+          <div class="settings-card-head">
+            <strong>Горячие клавиши</strong>
+          </div>
+          <div class="shortcut-list">
+            <span><kbd>Alt</kbd> + <kbd>V</kbd> Smart Paste и отправка</span>
+            <span><kbd>Alt</kbd> + <kbd>B</kbd> Smart Paste без отправки</span>
+            <span>Открытие меню расширения меняется там же</span>
+          </div>
+          <button id="open-shortcuts" class="secondary" type="button">Изменить в Chrome</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "spicy-scripts-extension",
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests\\snippetStore.test.mjs tests\\fanslyAutomation.test.mjs tests\\scheduler.test.mjs",
+    "check": "npm test && node --check popup.js && node --check fanslyAutomation.js && node --check fanslyContent.js && node --check background.js && node --check scheduler.js && node --check extensionLogger.js",
+    "release:zip": "powershell -ExecutionPolicy Bypass -File scripts\\buildReleaseZip.ps1"
+  }
+}

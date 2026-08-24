@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Spicy Scripts",
+  "short_name": "Spicy",
+  "description": "Save message scripts, use Smart Paste, and schedule timed messages for Fansly chats.",
+  "version": "0.3.0",
+  "permissions": ["storage", "clipboardWrite", "clipboardRead", "activeTab", "alarms", "tabs", "contextMenus", "scripting", "notifications"],
+  "host_permissions": ["https://fansly.com/*", "https://*.fansly.com/*"],
+  "icons": {
+    "16": "pic/1-16.png",
+    "32": "pic/1-32.png",
+    "48": "pic/1-48.png",
+    "128": "pic/1-128.png"
+  },
+  "action": {
+    "default_title": "Spicy Scripts",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "pic/1-16.png",
+      "32": "pic/1-32.png",
+      "48": "pic/1-48.png",
+      "128": "pic/1-128.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "description": "Open Spicy Scripts menu"
+    },
+    "spicy-send-smart-paste": {
+      "suggested_key": {
+        "default": "Alt+V"
+      },
+      "description": "Smart Paste clipboard text and send"
+    },
+    "spicy-normal-smart-paste": {
+      "suggested_key": {
+        "default": "Alt+B"
+      },
+      "description": "Smart Paste clipboard text without sending"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://fansly.com/*", "https://*.fansly.com/*"],
+      "js": ["fanslyContent.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fanslyAutomation.js"],
+      "matches": ["https://fansly.com/*", "https://*.fansly.com/*"]
+    }
+  ]
+}
