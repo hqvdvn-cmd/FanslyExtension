@@ -2,6 +2,12 @@
 
 Spicy Scripts is an unofficial Chrome MV3 extension for saving reusable messages, using Smart Paste, and scheduling messages in Fansly chats. All extension data stays in the local Chrome profile.
 
+---
+
+**RU:** [Читать по-русски → README.ru.md](README.ru.md)
+
+---
+
 ## Features
 
 - Organize message scripts into folders.
